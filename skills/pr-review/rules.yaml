@@ -1,0 +1,27 @@
+# Which rule files apply to which PRs.
+#
+# For every PR, the reviewer loads:
+#   1. rules/_global.md                (always)
+#   2. the scope's `rules` files       (when `owners` / `repos` match the PR's repo)
+#   3. each area's `rules` files       (when the area's `repos` match, and any changed file matches `paths`)
+#
+# `repos` and `paths` are glob patterns. Leave `repos` out to match every repo in the scope.
+
+scopes:
+  thunder-id:
+    owners: [thunder-id]
+    rules: [rules/thunder-id/_org.md]
+    areas:
+      frontend:
+        # repos: [thunder-id/thunderid]
+        paths:
+          - "frontend/**"
+          - "**/*.ts"
+          - "**/*.tsx"
+          - "**/*.css"
+        rules: [rules/thunder-id/frontend.md]
+
+  personal:
+    owners: [brionmario]
+    rules: [rules/personal/_org.md]
+    areas: {}

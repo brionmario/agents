@@ -1,0 +1,12 @@
+{
+  "name": "brionmario-agents",
+  "version": "1.0.0",
+  "description": "Brion Mario's personal agents, starting with a PR reviewer that applies his own review rules.",
+  "author": {
+    "name": "Brion Mario",
+    "url": "https://github.com/brionmario"
+  },
+  "repository": "https://github.com/brionmario/agents",
+  "license": "Apache-2.0",
+  "keywords": ["agents", "code-review", "pull-requests"]
+}

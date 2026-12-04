@@ -1,0 +1,20 @@
+{
+  "name": "brionmario-agents",
+  "owner": {
+    "name": "Brion Mario",
+    "url": "https://github.com/brionmario"
+  },
+  "description": "Brion Mario's personal agents, as an installable plugin.",
+  "metadata": {
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "brionmario-agents",
+      "source": "./",
+      "description": "Brion Mario's personal agents, starting with a PR reviewer that applies his own review rules.",
+      "category": "productivity",
+      "keywords": ["agents", "code-review", "pull-requests"]
+    }
+  ]
+}
