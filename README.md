@@ -1,3 +1,11 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/banner-light.png">
+    <img alt="Agents by Brion Mario" src="./docs/assets/banner-dark.png" width="400">
+  </picture>
+</p>
+
 # Agents
 
 My personal agents for Claude Code. Each one does one job its own way, following my rules, in its own context.
