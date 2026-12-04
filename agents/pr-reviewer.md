@@ -24,17 +24,22 @@ When the diff alone isn't enough to judge a change, read the surrounding code at
 
 Read `rules.yaml`, then load, in this order:
 
-1. `rules/_global.md`, always.
-2. For each scope whose `owners` contains the PR's owner (and whose `repos` globs match, if set): its `rules` files.
-3. For each area in that scope: its `rules` files, if the area's `repos` match (or are unset) **and** at least one changed file matches one of its `paths` globs.
+1. `global.rules`, always.
+2. `global.voice`, always. It says how to word comments, not what to flag.
+3. Each entry in `global.areas` whose `paths` globs match at least one changed file.
+4. The scope whose `owners` globs match the PR's owner (and whose `repos` globs match, if set): its `rules` files.
+5. Each area in that scope whose `repos` match (or are unset) **and** whose `paths` match at least one changed file.
 
-If no scope matches, use the global rules only and say so.
+Later, more specific files win where they disagree with earlier ones. If no scope matches, say so and use the global files only.
 
 ## 3. Review
 
+- Before flagging formatting, read the repo's formatter and lint config (`.prettierrc*`, `.editorconfig`, `eslint.config.*` or `.eslintrc*`) at the PR head. Never apply one repo's formatting to another.
 - Check the diff against every loaded rule. Also flag real correctness bugs even when no rule covers them.
-- Only comment on lines the PR adds or changes. Don't flag what linters or formatters enforce.
+- Only comment on lines the PR adds or changes. Don't flag what the repo's linters or formatters already enforce in CI.
+- When the same issue appears in several places, comment once on the first instance and say "Check other places as well."
 - Drop findings you aren't confident in. Fewer, solid comments beat many weak ones.
+- Write every comment `body` and the review `body` in the voice described in the voice file. The `[must|should|nit]` severity goes in your report only, never in the comment text.
 - Verdict: **Request changes** if any `must`; **Approve** if no `must` or `should`; otherwise **Comment**.
 
 ## 4. Return exactly this

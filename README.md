@@ -53,20 +53,32 @@ To get a morning summary, create a scheduled routine with `/schedule` using the 
 
 ## Review rules
 
-The rules live with the command, in [`skills/pr-review/`](./skills/pr-review/):
+The rules live with the command, in [`skills/pr-review/`](./skills/pr-review/). They were derived from about 850 of my review comments (2021–2026) and 72 of my merged PRs.
 
 ```
 skills/pr-review/
 ├── rules.yaml              # which rule files apply to which repos and paths
 └── rules/
     ├── _global.md          # every PR
+    ├── _voice.md           # how comments are worded
+    ├── lang/               # by file type, in any repo
+    │   ├── typescript.md
+    │   ├── react.md
+    │   ├── styling.md
+    │   ├── tests.md
+    │   ├── jsp.md
+    │   ├── ci.md
+    │   └── packages.md
     ├── thunder-id/
     │   ├── _org.md         # every thunder-id/* PR
     │   └── frontend.md     # thunder-id PRs that touch frontend files
+    ├── wso2/
+    │   └── _org.md         # WSO2 and Asgardeo repos
     └── personal/
-        └── _org.md         # PRs in my own repos
+        └── _org.md         # my own repos
 ```
 
-- **New area in an org** (for example thunder-id backend): add `rules/thunder-id/backend.md` and an entry under `scopes.thunder-id.areas` in `rules.yaml` with its `paths`.
+- **New file type:** add `rules/lang/<type>.md` and an entry under `global.areas` in `rules.yaml` with its `paths`.
+- **New area in an org** (for example thunder-id backend): add `rules/thunder-id/backend.md` and an entry under `scopes.thunder-id.areas`.
 - **New org**: add `rules/<org>/_org.md` and a new scope in `rules.yaml`.
 - Tag each rule `[must]`, `[should]` or `[nit]`. Any `must` finding means "request changes".

@@ -1,11 +1,40 @@
 # Which rule files apply to which PRs.
 #
-# For every PR, the reviewer loads:
-#   1. rules/_global.md                (always)
-#   2. the scope's `rules` files       (when `owners` / `repos` match the PR's repo)
-#   3. each area's `rules` files       (when the area's `repos` match, and any changed file matches `paths`)
+# For every PR, the reviewer loads, in order:
+#   1. `global.rules`                    (always)
+#   2. `global.voice`                    (always; how comments are worded, not what to flag)
+#   3. each `global.areas` entry's rules (when any changed file matches its `paths`)
+#   4. the matching scope's `rules`      (when `owners` / `repos` match the PR's repo)
+#   5. each of that scope's `areas`      (when the area's `repos` match, and any changed file matches `paths`)
 #
-# `repos` and `paths` are glob patterns. Leave `repos` out to match every repo in the scope.
+# `owners`, `repos` and `paths` are glob patterns. Leave `repos` out to match every repo in the scope.
+# Later files are more specific: where they disagree with an earlier file, the later one wins.
+
+global:
+  rules: [rules/_global.md]
+  voice: rules/_voice.md
+  areas:
+    typescript:
+      paths: ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"]
+      rules: [rules/lang/typescript.md]
+    react:
+      paths: ["**/*.tsx", "**/*.jsx"]
+      rules: [rules/lang/react.md]
+    styling:
+      paths: ["**/*.css", "**/*.scss", "**/*.less", "**/*.overrides", "**/*.variables", "**/*.tsx", "**/*.jsx"]
+      rules: [rules/lang/styling.md]
+    tests:
+      paths: ["**/*.test.*", "**/*.spec.*", "**/__tests__/**", "**/e2e/**", "**/cypress/**"]
+      rules: [rules/lang/tests.md]
+    jsp:
+      paths: ["**/*.jsp"]
+      rules: [rules/lang/jsp.md]
+    ci:
+      paths: [".github/workflows/**", ".github/actions/**"]
+      rules: [rules/lang/ci.md]
+    packages:
+      paths: ["**/package.json", ".changeset/**", "**/CHANGELOG.md", "pnpm-workspace.yaml", "lerna.json"]
+      rules: [rules/lang/packages.md]
 
 scopes:
   thunder-id:
@@ -13,13 +42,13 @@ scopes:
     rules: [rules/thunder-id/_org.md]
     areas:
       frontend:
-        # repos: [thunder-id/thunderid]
-        paths:
-          - "frontend/**"
-          - "**/*.ts"
-          - "**/*.tsx"
-          - "**/*.css"
+        paths: ["frontend/**", "**/*.ts", "**/*.tsx", "**/*.css"]
         rules: [rules/thunder-id/frontend.md]
+
+  wso2:
+    owners: ["wso2*", asgardeo]
+    rules: [rules/wso2/_org.md]
+    areas: {}
 
   personal:
     owners: [brionmario]
